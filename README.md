@@ -9,6 +9,8 @@ Cloud FModel is a personal Windows build of [FModel](https://github.com/4sval/FM
 - Supports current manifest polling, pinned historical manifest IDs, Steam PICS latest lookup, editable manifest presets, Steam Guard and QR login, and encrypted per-user refresh-token storage.
 - Exports raw package data, parsed properties and supported previews through FModel. It creates `.fbkp` snapshots and can compare snapshots or use them to filter new and modified entries.
 
+By using this, you can access assets from different versions or games without downloading them to your computer.
+
 ## Run the release
 
 Download `CloudFModel.7z` from the GitHub Releases page, extract it, then run `FModel.exe --steam` (or use the included shortcut). Requires Windows x64 and .NET 10 Desktop Runtime. On first sign-in, scan the QR with the Steam mobile app or use the username/password form. The Steam account must have access to the depot. You may instead import a TotFastGrabber `steam_token.json` through the login dialog. The token remains local and is protected with Windows DPAPI for the current Windows user.
