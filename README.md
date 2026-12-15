@@ -31,7 +31,7 @@ This repository includes FModel changes, the CUE4Parse and Snooper source submod
 
 ## Credits and license
 
-Cloud integration is maintained as a personal fork. FModel, CUE4Parse, Snooper and their dependencies retain their respective licenses and notices. See `LICENSE`, `NOTICE`, and the upstream repositories for license details. This project is not affiliated with or endorsed by Valve or Red Barrels.
+Cloud integration is maintained as a personal fork. FModel, CUE4Parse, Snooper and their dependencies retain their respective licenses and notices. See `LICENSE`, `NOTICE`, and the upstream repositories for license details.
 
 ## Required upstream source folders
 
