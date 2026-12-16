@@ -28,7 +28,7 @@ internal static class SteamCloud
     private static async Task<SteamSession> Connect(bool interactive, bool force = false)
     {
         if (!force && session?.Online == true) return session;
-        string retry = force ? "Вход в Steam" : null;
+        string retry = force ? "Steam sign-in" : null;
         while (true)
         {
             var candidate = new SteamSession();
@@ -41,11 +41,11 @@ internal static class SteamCloud
             }
             catch (SteamKit2.Authentication.AuthenticationException ex) when (interactive)
             {
-                retry = $"Steam: {ex.Result}. Проверьте логин или выберите другую сессию.";
+                retry = $"Steam: {ex.Result}. Check your account name or load another token.";
             }
             catch (Exception ex) when (interactive && ex is System.Text.Json.JsonException or InvalidDataException)
             {
-                retry = "Не удалось прочитать сессию TotFastGrabber. Войдите вручную.";
+                retry = "Could not read the token. Sign in or load another token.";
             }
             finally
             {
@@ -188,7 +188,7 @@ internal static class SteamCloud
                 }
             });
         }
-        catch (OperationCanceledException) { paused = true; Log("Steam → Войти повторно"); }
+        catch (OperationCanceledException) { paused = true; Log("Steam → Sign in again"); }
         catch (Exception ex)
         {
             if (initial && session?.Online != true) paused = true;

@@ -87,7 +87,7 @@ public class ApplicationViewModel : ViewModel
     public CopyCommand CopyCommand => _copyCommand ??= new CopyCommand(this);
     private CopyCommand _copyCommand;
 
-    public string InitialWindowTitle => $"FModel ({Constants.APP_SHORT_COMMIT_ID} - {Constants.APP_BUILD_DATE:MMM d, yyyy})";
+    public string InitialWindowTitle => $"CLoud_F-Model ({Constants.APP_SHORT_COMMIT_ID} - {Constants.APP_BUILD_DATE:MMM d, yyyy})";
     internal void ManifestChanged() => RaisePropertyChanged(nameof(GameDisplayName));
     public string GameDisplayName => Services.Steam.SteamOptions.Active
         ? $"Steam • {Services.Steam.SteamCloud.Current}" : CUE4Parse.Provider.GameDisplayName ?? "Unknown";

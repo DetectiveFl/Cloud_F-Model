@@ -88,12 +88,12 @@ internal sealed class ManifestWindow : AdonisUI.Controls.AdonisWindow
     private void Populate(SteamOptions o)
     {
         presets.Items.Clear();
-        presets.Items.Add(new Preset("Парсинг", ""));
+        presets.Items.Add(new Preset("Auto-detect", ""));
         foreach (var p in o.Read()) presets.Items.Add(p);
         var text = o.Id == 0 ? "" : o.Id.ToString();
         presets.SelectedItem = presets.Items.Cast<Preset>().FirstOrDefault(p => p.manifestId == text);
         id.Text = text;
-        status.Text = $"Парсинг — проверка каждые 3 секунды. Для отслеживания оставьте ID пустым.\nОткрыт сейчас: {(SteamCloud.Current == 0 ? "—" : SteamCloud.Current.ToString())}";
+        status.Text = $"Auto-detect checks every 3 seconds. Leave ID empty to follow the latest manifest.\nCurrently mounted: {(SteamCloud.Current == 0 ? "—" : SteamCloud.Current.ToString())}";
     }
 
     private void Field(string title, Control control, string value = "")

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Newtonsoft.Json;
 
 namespace FModel.Services.Steam;
@@ -38,8 +39,16 @@ internal record SteamOptions(uint App = 1304930, uint Depot = 1304931, string Br
     {
         if (!File.Exists(History))
         {
-            var seed = Path.Combine(AppContext.BaseDirectory, "steam_manifests.json");
-            if (Path.GetFileName(History) == "steam_manifests.json" && File.Exists(seed)) File.Copy(seed, History);
+            if (Path.GetFileName(History) == "steam_manifests.json")
+            {
+                using var seed = Assembly.GetExecutingAssembly().GetManifestResourceStream("FModel.steam_manifests.json");
+                if (seed != null)
+                {
+                    using var reader = new StreamReader(seed);
+                    File.WriteAllText(History, reader.ReadToEnd());
+                }
+                else Write(History, Array.Empty<Preset>());
+            }
             else Write(History, Array.Empty<Preset>());
         }
         return JsonConvert.DeserializeObject<List<Preset>>(File.ReadAllText(History)) ?? [];

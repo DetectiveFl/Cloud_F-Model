@@ -51,7 +51,7 @@ internal sealed class SteamSession : IDisposable
     {
         var saved = JsonSerializer.Deserialize<LegacySession>(await File.ReadAllTextAsync(path));
         if (string.IsNullOrEmpty(saved?.Username) || string.IsNullOrEmpty(saved.RefreshToken))
-            throw new InvalidDataException("Invalid TotFastGrabber session");
+            throw new InvalidDataException("Invalid Steam token file");
         return new Token(saved.Username, saved.RefreshToken);
     }
 
@@ -68,13 +68,7 @@ internal sealed class SteamSession : IDisposable
             catch (Exception ex) when (ex is CryptographicException or JsonException or ArgumentException) { }
         }
         bool fresh = token == null;
-        if (fresh && !interactive) throw new IOException("Steam → Войти повторно");
-        if (fresh && retry == null && Environment.GetCommandLineArgs().Contains("--import-tot"))
-        {
-            var path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-                "TOTFastGrabber", "TotFastGrabber", "steam_token.json");
-            if (File.Exists(path)) token = await Import(path);
-        }
+        if (fresh && !interactive) throw new IOException("Steam → Sign in again");
         client.Connect();
         await connected.Task.WaitAsync(TimeSpan.FromSeconds(30));
         if (token == null)

@@ -19,7 +19,7 @@ internal sealed class SteamLoginWindow : AdonisUI.Controls.AdonisWindow, IAuthen
 
     private SteamLoginWindow(string label, bool password)
     {
-        Title = "FModel • Steam";
+        Title = "CLoud_F-Model • Steam";
         Width = 390;
         SizeToContent = SizeToContent.Height;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -30,10 +30,10 @@ internal sealed class SteamLoginWindow : AdonisUI.Controls.AdonisWindow, IAuthen
         {
             panel.Children.Add(new TextBlock { Text = "Password", Margin = new Thickness(0,12,0,6) });
             panel.Children.Add(secret);
-            var reuse = new Button { Content = "Выбрать steam_token.json из TotFastGrabber…", Margin = new Thickness(0,12,0,0) };
+            var reuse = new Button { Content = "Load existing token…", Margin = new Thickness(0,12,0,0) };
             reuse.Click += (_, _) =>
             {
-                var picker = new Microsoft.Win32.OpenFileDialog { Filter = "Steam session|steam_token.json", Title = "TotFastGrabber" };
+                var picker = new Microsoft.Win32.OpenFileDialog { Filter = "Steam session|steam_token.json", Title = "Load Steam token" };
                 if (picker.ShowDialog(this) != true) return;
                 selectedSession = picker.FileName;
                 DialogResult = true;
@@ -67,7 +67,7 @@ internal sealed class SteamLoginWindow : AdonisUI.Controls.AdonisWindow, IAuthen
         var right = new StackPanel { Margin = new Thickness(12,20,24,20) };
         Grid.SetColumn(right, 1);
         var image = new Image { Width = 204, Height = 204 };
-        var label = new TextBlock { Text = "Получение QR-кода…", TextAlignment = TextAlignment.Center,
+        var label = new TextBlock { Text = "Getting QR code…", TextAlignment = TextAlignment.Center,
             TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0,8,0,0) };
         right.Children.Add(image);
         right.Children.Add(label);
@@ -83,7 +83,7 @@ internal sealed class SteamLoginWindow : AdonisUI.Controls.AdonisWindow, IAuthen
                 {
                     var auth = await authentication.BeginAuthSessionViaQRAsync(new AuthSessionDetails
                     {
-                        IsPersistentSession = true, DeviceFriendlyName = "FModel Windows"
+                        IsPersistentSession = true, DeviceFriendlyName = "CLoud_F-Model Windows"
                     }).WaitAsync(stop.Token);
                     void Update()
                     {
@@ -100,7 +100,7 @@ internal sealed class SteamLoginWindow : AdonisUI.Controls.AdonisWindow, IAuthen
                             bitmap.EndInit();
                             bitmap.Freeze();
                             image.Source = bitmap;
-                            label.Text = "Отсканируйте код в Steam Guard на телефоне и подтвердите вход";
+                            label.Text = "Scan the code in Steam Guard on your phone and confirm sign-in";
                         });
                     }
                     auth.ChallengeURLChanged = Update;
@@ -113,7 +113,7 @@ internal sealed class SteamLoginWindow : AdonisUI.Controls.AdonisWindow, IAuthen
             catch (Exception)
             {
                 image.Source = null;
-                label.Text = "QR-код недоступен. Откройте вход заново или используйте пароль.";
+                label.Text = "QR code unavailable. Reopen sign-in or use your password.";
             }
         };
     }
@@ -122,7 +122,7 @@ internal sealed class SteamLoginWindow : AdonisUI.Controls.AdonisWindow, IAuthen
         Application.Current.Dispatcher.Invoke(() =>
         {
             var dialog = new SteamLoginWindow((error == null ? "" : error + "\n\n") +
-                "Логин Steam (имя аккаунта, не никнейм)", true);
+                "Steam account name", true);
             dialog.AttachQr(authentication);
             if (dialog.ShowDialog() != true) throw new OperationCanceledException();
             var result = (dialog.input.Text.Trim(), dialog.secret.Password, (IAuthenticator)dialog, dialog.selectedSession, dialog.qrResult);
