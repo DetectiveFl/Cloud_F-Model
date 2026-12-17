@@ -158,6 +158,9 @@ public class ApplicationViewModel : ViewModel
         if (!bAlreadyLaunched && GameSelectorViewModel.IsGameDirectoryAvailable(gameDirectory) && UserSettings.Default.PerDirectory.TryGetValue(gameDirectory, out var currentDir))
             return currentDir;
 
+        if (bAlreadyLaunched)
+            UserSettings.Save();
+
         Status.SetStatus(EStatusKind.Configuring);
         var gameLauncherViewModel = new GameSelectorViewModel(gameDirectory);
         var result = new DirectorySelector(gameLauncherViewModel).ShowDialog();
@@ -168,8 +171,8 @@ public class ApplicationViewModel : ViewModel
         if (!bAlreadyLaunched || UserSettings.Default.CurrentDir.Equals(gameLauncherViewModel.SelectedDirectory))
             return gameLauncherViewModel.SelectedDirectory;
 
-        // UserSettings.Save(); // ??? change key then change game, key saved correctly what?
         UserSettings.Default.CurrentDir = gameLauncherViewModel.SelectedDirectory;
+        UserSettings.Save();
         RestartWithWarning();
         return null;
     }
@@ -184,6 +187,7 @@ public class ApplicationViewModel : ViewModel
         }
         else
         {
+            UserSettings.Save();
             Status.SetStatus(EStatusKind.Configuring);
             var gameLauncherViewModel = new GameSelectorViewModel(UserSettings.Default.GameDirectory);
             var directorySelector = new DirectorySelector(gameLauncherViewModel);
@@ -198,6 +202,7 @@ public class ApplicationViewModel : ViewModel
                 return gameLauncherViewModel.SelectedDirectory;
 
             UserSettings.Default.CurrentDir = gameLauncherViewModel.SelectedDirectory;
+            UserSettings.Save();
             RestartWithWarning();
             return null;
         }

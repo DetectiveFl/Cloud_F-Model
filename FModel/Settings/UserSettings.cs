@@ -36,7 +36,7 @@ public sealed class UserSettings : ViewModel
     private static bool _bSave = true;
     public static void Save()
     {
-        if (!_bSave || Default == null) return;
+        if (!_bSave || Default?.CurrentDir == null) return;
         Default.PerDirectory[Default.CurrentDir.GameDirectory] = Default.CurrentDir;
         File.WriteAllText(FilePath, JsonConvert.SerializeObject(Default, Formatting.Indented));
     }

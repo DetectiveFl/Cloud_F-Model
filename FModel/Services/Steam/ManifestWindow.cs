@@ -8,6 +8,7 @@ namespace FModel.Services.Steam;
 
 internal sealed class ManifestWindow : AdonisUI.Controls.AdonisWindow
 {
+    public bool SelectLocalGame { get; private set; }
     private readonly TextBox app = new(), depot = new(), branch = new(), key = new(), id = new();
     private readonly ComboBox presets = new();
     private readonly TextBlock status = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0,12,0,12) };
@@ -41,6 +42,9 @@ internal sealed class ManifestWindow : AdonisUI.Controls.AdonisWindow
         form.Children.Add(status);
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
         form.Children.Add(buttons);
+        var local = new Button { Content = "Local Game…", Margin = new Thickness(0,0,10,0) };
+        local.Click += (_, _) => { SelectLocalGame = true; DialogResult = false; };
+        buttons.Children.Add(local);
         var fetch = new Button { Content = "Fetch Latest", Margin = new Thickness(0,0,10,0) };
         fetch.Click += async (_, _) =>
         {

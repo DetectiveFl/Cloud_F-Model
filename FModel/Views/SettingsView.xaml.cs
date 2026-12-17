@@ -33,7 +33,14 @@ public partial class SettingsView
     {
         try
         {
-            if (new Services.Steam.ManifestWindow(this).ShowDialog() != true) return;
+            var dialog = new Services.Steam.ManifestWindow(this);
+            var result = dialog.ShowDialog();
+            if (dialog.SelectLocalGame)
+            {
+                _applicationView.AvoidEmptyGameDirectory(true);
+                return;
+            }
+            if (result != true) return;
             if (Services.Steam.SteamOptions.Active) await Services.Steam.SteamCloud.Start();
             else MessageBox.Show("Select Steam Cloud Manifest in Directory Selector.", "Steam");
         }

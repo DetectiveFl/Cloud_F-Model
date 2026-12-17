@@ -135,7 +135,14 @@ public partial class MainWindow
     {
         try
         {
-            if (new Services.Steam.ManifestWindow(this).ShowDialog() == true)
+            var dialog = new Services.Steam.ManifestWindow(this);
+            var result = dialog.ShowDialog();
+            if (dialog.SelectLocalGame)
+            {
+                ApplicationService.ApplicationView.AvoidEmptyGameDirectory(true);
+                return;
+            }
+            if (result == true)
                 await Services.Steam.SteamCloud.Start();
         }
         catch (Exception ex) { FLogger.Append(ex); }

@@ -74,7 +74,9 @@ public class GameSelectorViewModel : ViewModel
             // gameDirectory = newGameDirectory; // directory was changed to point to the correct paks folder
         }
 
-        var setting = DirectorySettings.Default(gameName, gameDirectory, true, ueVersion);
+        var setting = UserSettings.Default.PerDirectory.TryGetValue(gameDirectory, out var saved)
+            ? (DirectorySettings)saved.Clone()
+            : DirectorySettings.Default(gameName, gameDirectory, true, ueVersion);
         UserSettings.Default.PerDirectory[gameDirectory] = setting;
         _detectedDirectories.Add(setting);
         SelectedDirectory = DetectedDirectories.Last();

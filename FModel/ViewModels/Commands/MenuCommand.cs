@@ -25,7 +25,11 @@ public class MenuCommand : ViewModelCommand<ApplicationViewModel>
                 contextViewModel.AvoidEmptyGameDirectory(true);
                 break;
             case "Directory_AES" when Services.Steam.SteamOptions.Active:
-                if (new Services.Steam.ManifestWindow(System.Windows.Application.Current.MainWindow).ShowDialog() == true)
+                var dialog = new Services.Steam.ManifestWindow(System.Windows.Application.Current.MainWindow);
+                var result = dialog.ShowDialog();
+                if (dialog.SelectLocalGame)
+                    contextViewModel.AvoidEmptyGameDirectory(true);
+                else if (result == true)
                     await Services.Steam.SteamCloud.Start();
                 break;
             case "Directory_AES":
